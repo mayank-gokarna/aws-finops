@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "aws-finops": {
+      "command": "finops",
+      "args": ["mcp"],
+      "env": {
+        "FINOPS_PROVIDER": "mock"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and fill in.
+trusted_principal_arns = ["arn:aws:iam::123456789012:role/your-sso-or-ci-role"]
+monthly_budget_usd     = 1000
+anomaly_alert_usd      = 50
+budget_alert_emails    = ["finops@example.com"]
+enable_remediation     = false

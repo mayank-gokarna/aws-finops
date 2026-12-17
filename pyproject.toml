@@ -1,0 +1,49 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aws-finops-agent"
+version = "0.1.0"
+description = "Agentic AWS FinOps: Claude-powered specialist agents, MCP tools and guardrailed remediation"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "Mayank Gokarna" }]
+keywords = ["aws", "finops", "cost-optimization", "agents", "mcp", "claude"]
+dependencies = [
+    "anthropic>=0.40",
+    "boto3>=1.35",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",
+    "typer>=0.12",
+    "rich>=13.7",
+    "mcp>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+finops = "finops_agent.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finops_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["typer.Option", "typer.Argument"]
