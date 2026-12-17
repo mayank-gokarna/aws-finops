@@ -1,0 +1,37 @@
+name: Weekly FinOps report
+
+# Runs against a real account once AWS_ROLE_ARN is set as a repository variable.
+on:
+  schedule:
+    - cron: "17 7 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  report:
+    if: vars.AWS_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: eu-west-2
+      - run: pip install .
+      - name: Generate report
+        env:
+          FINOPS_PROVIDER: aws
+        run: finops report -o reports/finops-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: finops-report
+          path: reports/finops-report.md
+      - name: Publish to job summary
+        run: cat reports/finops-report.md >> "$GITHUB_STEP_SUMMARY"
